@@ -1,0 +1,9 @@
+numpy
+opencv-python
+pymatting
+scikit-image
+pandas
+matplotlib
+# LPIPS (opsional): butuh torch. Bobot AlexNet diunduh otomatis saat pertama dipakai.
+torch
+lpips

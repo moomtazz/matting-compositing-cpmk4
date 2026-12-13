@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+hasil_demo/
+.ipynb_checkpoints/
+# Bobot model pretrained tidak di-commit.
+*.pth

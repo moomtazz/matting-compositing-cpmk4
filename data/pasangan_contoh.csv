@@ -1,0 +1,6 @@
+id,fg,trimap,bg,ref,cx,cy,tinggi
+P1,fg_01.jpg,,bg_01.jpg,ref_01.jpg,0.50,0.90,0.45
+P2,fg_02.jpg,,bg_02.jpg,,0.50,0.92,0.50
+P3,fg_03.jpg,,bg_03.jpg,,0.50,1.00,0.80
+P4,fg_04.jpg,,bg_04.jpg,ref_04.jpg,0.50,0.80,0.30
+P5,fg_03.jpg,,bg_01.jpg,,0.45,1.00,0.80
