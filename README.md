@@ -63,12 +63,15 @@ Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar
 | `data/pasangan.csv` | Daftar komposisi. Salin dari `data/pasangan_contoh.csv` |
 | `data/survei_suara.csv` | Suara responden dengan kolom `responden,id,pilihan` |
 
-### Membuat trimap di Photopea
+### Membuat trimap
 
-1. Buka foto objek di [photopea.com](https://www.photopea.com), lalu buat layer baru yang diisi hitam.
-2. Pakai **Select → Subject** pada layer foto, lalu isi seleksi itu dengan putih di layer hitam.
-3. Dengan kuas abu-abu `#808080`, sapukan pita di sepanjang tepi objek sampai semua helai bulu atau serat tertutup.
-4. Sembunyikan layer foto, lalu **File → Export as → PNG** dengan ukuran sama, simpan ke `data/trimap/fg_01.png`.
+```bash
+python buat_trimap.py
+```
+
+Skrip ini membaca kotak kasar di sekitar setiap objek dari `data/kotak_trimap.csv`, lalu membuat mask biner dengan salah satu dari dua cara. GrabCut dipakai untuk boneka dan tumbler, sedangkan ambang keabuan dipakai untuk tanaman dan kucing karena objeknya jauh lebih gelap dari latar dan GrabCut ikut mengambil keset di bawah kucing. Kolom `latar_paksa` menandai wilayah yang pasti latar, misalnya celah pegangan tumbler dan lis hitam di belakang pot. Mask lalu diubah menjadi trimap dengan erosi dan dilasi selebar kolom `lebar`, dan pratinjaunya disimpan di `hasil/gambar/trimap_<foto>.jpg` dengan wilayah unknown berwarna kuning.
+
+Kalau pratinjau menunjukkan bagian yang salah, buka `data/trimap/<foto>.png` di [photopea.com](https://www.photopea.com) lalu perbaiki dengan kuas hitam (latar), putih (objek), atau abu-abu `#808080` (unknown).
 
 ### Membuat alpha acuan (minimal 2 crop)
 

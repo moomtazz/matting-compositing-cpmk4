@@ -1,0 +1,13 @@
+id,pilihan,metode
+P1,A,feather
+P1,B,matte
+P1,C,laplace
+P2,A,laplace
+P2,B,matte
+P2,C,feather
+P3,A,matte
+P3,B,feather
+P3,C,laplace
+P4,A,feather
+P4,B,laplace
+P4,C,matte
