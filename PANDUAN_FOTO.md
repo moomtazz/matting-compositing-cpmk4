@@ -1,6 +1,6 @@
 # Panduan foto Tugas CPMK 4 (Track M)
 
-Semua foto diambil sendiri dengan HP. Totalnya 10 foto data ditambah 10 frame NRP, dan semuanya disimpan di `data/raw/`.
+Semua foto diambil sendiri dengan HP. Totalnya 10 foto data ditambah satu frame NRP untuk setiap lokasi, dan semuanya disimpan di `data/raw/`.
 
 ## Sebelum memotret
 
@@ -23,12 +23,13 @@ Semua foto diambil sendiri dengan HP. Totalnya 10 foto data ditambah 10 frame NR
 | `bg_04.jpg` | Meja lain (perpustakaan atau kantin) **tanpa botol**. **HP harus diam** | Dalam ruangan | Latar untuk acuan kedua |
 | `ref_04.jpg` | Posisi HP **sama persis** dengan `bg_04`, tapi botol `fg_04` sekarang diletakkan di meja itu | Sesaat setelah `bg_04` | Acuan kedua dan kasus bayangan (objek tanpa bayangan tampak melayang) |
 
-Setiap foto di atas didampingi **satu frame NRP**, yaitu foto kertas NRP dan tanggal di lokasi yang sama, sesaat sebelum atau sesudahnya. Beri nama `nrp_` ditambah nama foto pasangannya, misalnya `nrp_fg_01.jpg` atau `nrp_ref_04.jpg`.
+Setiap lokasi pemotretan didampingi **satu frame NRP**, yaitu foto NRP dan tanggal yang diletakkan di lokasi itu, diambil sesudah foto datanya. Beri nama `nrp_` ditambah nama foto pertama di lokasi itu, misalnya `nrp_fg_01.jpg`, atau `nrp_bg_01.jpg` yang sekaligus berlaku untuk `ref_01.jpg` karena diambil di tempat yang sama.
 
 ## Supaya pasangan acuan bisa dibandingkan
 
 - Waktu memotret `fg_01` dan `fg_04`, usahakan **sudut kamera, jarak, dan arah objek mirip** dengan saat nanti objek itu diletakkan di `ref_01` dan `ref_04`. Komposit kita harus bisa ditempatkan sejajar dengan foto acuan.
-- Untuk `bg_01`/`ref_01` dan `bg_04`/`ref_04`, HP sama sekali tidak boleh bergeser atau di-zoom. Sandarkan HP pada tas atau tumpukan buku, lalu pakai timer 3 detik.
+- Untuk `bg_01`/`ref_01` dan `bg_04`/`ref_04`, usahakan HP tidak bergeser dan tidak di-zoom. Foto latar kosong dulu, lalu letakkan objek dan langsung foto acuan, dan foto kertas NRP paling akhir. Kalau HP terpaksa dipegang, sedikit pergeseran dan beda kecerahan masih bisa dikoreksi oleh `src/registrasi.py`, yang menyejajarkan foto acuan ke foto latar dengan homografi SIFT lalu menyamakan kecerahannya.
+- Atur pose objek di foto acuan semirip mungkin dengan pose di foto objek, karena beda pose ikut menurunkan PSNR dan SSIM.
 
 ## Tips untuk foto objek (`fg_`)
 

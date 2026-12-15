@@ -26,6 +26,7 @@ import pandas as pd
 
 from src.metrik import kotak_objek, lpips_skor, psnr_ssim, sad_mse, selisih_lab
 from src.matting import alpha_closed_form
+from src.registrasi import sejajarkan
 from src.pipeline import METODE, PARAM_BAWAAN, baca_citra, proses, simpan_citra, titik_zoom
 from src.trimap import baca_trimap, trimap_dari_mask
 
@@ -101,6 +102,7 @@ def grafik_ablasi(df, x, ys, judul, nama):
 # ------------------------------------------------------- eksperimen komposit
 def eksperimen_komposit(pasangan):
     baris_metrik, baris_lab, baris_waktu, baris_ablasi, baris_harmon, kunci_survei = [], [], [], [], [], []
+    baris_registrasi = []
     for _, b in pasangan.iterrows():
         id_ = str(b["id"])
         print(f"[komposit] {id_}")
@@ -109,9 +111,11 @@ def eksperimen_komposit(pasangan):
         latar = baca_citra(RAW / b["bg"], MAKS_SISI)
         acuan = None
         if ada(b.get("ref")):
-            acuan = baca_citra(RAW / b["ref"])
-            # Acuan diambil dari posisi kamera yang sama dengan latar, jadi ukurannya disamakan.
-            acuan = cv2.resize(acuan, (latar.shape[1], latar.shape[0]), interpolation=cv2.INTER_AREA)
+            # Acuan dan latar diambil sambil memegang HP, jadi acuan digeser ke bidang latar
+            # dan kecerahannya disamakan sebelum dibandingkan.
+            acuan, _, info = sejajarkan(baca_citra(RAW / b["ref"], MAKS_SISI), latar)
+            baris_registrasi.append({"id": id_, **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in info.items()}})
+            print(f"           acuan disejajarkan: {info['inlier']} titik cocok, geser maks {info['geser_px']:.0f} px")
         pos = dict(cx=float(b["cx"]), cy=float(b["cy"]), tinggi=float(b["tinggi"]))
 
         h = proses(citra, trimap, latar, **pos)
@@ -155,6 +159,8 @@ def eksperimen_komposit(pasangan):
             simpan_citra(SURVEI / f"{id_}_{huruf}.jpg", h["komposit"][m + "+harmon"])
             kunci_survei.append({"id": id_, "pilihan": huruf, "metode": m})
 
+    if baris_registrasi:
+        pd.DataFrame(baris_registrasi).to_csv(HASIL / "tabel_registrasi.csv", index=False)
     return baris_metrik, baris_lab, baris_waktu, baris_ablasi, baris_harmon, kunci_survei
 
 

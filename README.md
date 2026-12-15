@@ -21,6 +21,8 @@ NRP 5054241031, sehingga D3 = 0, D2 = 3, dan D1 = 1.
 | `laplace` | Laplacian pyramid blending (Burt & Adelson, 1983) dengan mask alpha closed-form dan `level` tingkat |
 | `+harmon` | Sebelum blending, mean dan deviasi standar tiap kanal Lab objek disamakan dengan latar (Reinhard dkk., 2001), dengan kekuatan `harmon` |
 
+Foto acuan diambil sambil memegang HP, sehingga posisinya sedikit bergeser dari foto latar dan kecerahannya berbeda karena eksposur otomatis. Sebelum dibandingkan, `src/registrasi.py` menyejajarkan foto acuan ke foto latar dengan homografi dari titik SIFT (RANSAC) lalu menyamakan kecerahan tiap kanal memakai piksel latar yang tidak berubah. Jumlah titik cocok, pergeseran, dan faktor kecerahannya dicatat di `hasil/tabel_registrasi.csv`.
+
 ## Cara menjalankan
 
 ```bash
@@ -83,6 +85,7 @@ python demo.py --citra foto.jpg --mask mask.png --latar data/raw/bg_02.jpg --leb
 | `tabel_matte.csv` | SAD dan MSE alpha di wilayah unknown crop acuan |
 | `tabel_lab.csv` | Selisih mean L, a, b objek dan latar sekitarnya, sebelum dan sesudah harmonisasi |
 | `tabel_waktu.csv` | Waktu proses per langkah |
+| `tabel_registrasi.csv` | Hasil penyejajaran foto acuan ke foto latar |
 | `ablasi_level.csv`, `ablasi_lebar_pita.csv`, `ablasi_harmon.csv` | Hasil ablasi, grafiknya di `gambar/` |
 | `gambar/` | Grid berdampingan, potongan zoom tepi, alpha vs acuan |
 | `survei/` | Hasil tiga metode dengan urutan acak (A/B/C) dan `kunci.csv` |
