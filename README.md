@@ -26,11 +26,13 @@ Foto acuan diambil sambil memegang HP, sehingga posisinya sedikit bergeser dari 
 ## Cara menjalankan
 
 ```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
+python buat_trimap.py
 python run_all.py
 ```
 
-`run_all.py` membaca `data/` dan menghasilkan semua tabel serta gambar di `hasil/`. Seed acak ditetapkan dari NRP, jadi urutan survei selalu sama.
+PyTorch versi CPU cukup karena hanya dipakai untuk menghitung LPIPS, dan bobot AlexNet (sekitar 233 MB) diunduh otomatis saat pertama dijalankan. `run_all.py` membaca `data/` dan menghasilkan semua tabel serta gambar di `hasil/`. Seed acak ditetapkan dari NRP, jadi urutan survei selalu sama.
 
 Demo langsung dengan citra dan mask baru:
 
@@ -75,9 +77,12 @@ Kalau pratinjau menunjukkan bagian yang salah, buka `data/trimap/<foto>.png` di 
 
 ### Membuat alpha acuan (minimal 2 crop)
 
-1. Pilih wilayah 200×200 yang banyak bulu atau serat di `fg_01` dan `fg_03`, lalu catat koordinat pojok kiri atasnya dari panel Info.
-2. Buat alpha dengan **Select → Refine Edge**, lalu koreksi helai demi helai dengan kuas pada zoom besar. Putih berarti objek dan hitam berarti latar.
-3. Potong tepat 200×200 dan simpan sebagai `data/gt_alpha/fg_01__x<X>_y<Y>.png`.
+Dua potongan foto 200×200 sudah disiapkan di `data/gt_alpha/kerja/`, yaitu bulu boneka yang mencuat di atas kain biru (`fg_01`, pojok kiri atas x 643, y 3594) dan tepi telinga kucing (`fg_03`, x 1481, y 2376). Lokasinya dipilih di wilayah yang paling banyak berisi pita unknown trimap.
+
+1. Buka potongan foto di [photopea.com](https://www.photopea.com) lalu tambahkan layer baru di atasnya.
+2. Pilih latar dengan **Select → Color Range** atau **Magic Wand**, isi seleksi itu dengan hitam di layer baru, lalu isi sisanya dengan putih.
+3. Perbesar tampilan, lalu perbaiki helai demi helai dengan kuas. Putih berarti objek, hitam berarti latar, dan abu-abu untuk piksel yang setengah objek setengah latar.
+4. Sembunyikan layer foto, lalu ekspor PNG 200×200 dengan nama tanpa `_foto`, misalnya `data/gt_alpha/fg_01__x643_y3594.png`.
 
 ### Mengisi `pasangan.csv`
 
