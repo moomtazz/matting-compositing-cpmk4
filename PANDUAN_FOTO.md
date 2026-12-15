@@ -14,7 +14,7 @@ Semua foto diambil sendiri dengan HP. Totalnya 10 foto data ditambah satu frame 
 |---|---|---|---|
 | `fg_01.jpg` | Boneka berbulu, utuh di tengah frame | Kamar kos, **malam**, lampu kamar | Tepi halus 1 dan objek untuk pasangan beda cahaya |
 | `fg_02.jpg` | Tanaman pot berdaun kecil atau tipis | Dalam ruangan dekat jendela, **siang** | Tepi halus 2 dan objek untuk pasangan siang vs malam |
-| `fg_03.jpg` | Dirimu setengah badan, rambut terurai atau kerudung kain tipis, pakai timer | Depan tembok polos | Tepi halus 3 (rambut atau kain tipis) |
+| `fg_03.jpg` | Benda berbulu atau berserat halus, misalnya kemoceng, ujung selendang berumbai, atau ilalang kering, digantung atau disandarkan tanpa dipegang | Depan tembok polos, **malam**, lampu kamar | Tepi halus 2, karena lidah mertua di `fg_02` bertepi tegas |
 | `fg_04.jpg` | Botol atau mug, berdiri di meja | Meja kos | Objek untuk pasangan yang punya foto acuan |
 | `bg_01.jpg` | Ikon ITS (Bundaran ITS, Rektorat, atau Tower 2) **tanpa boneka**. **HP harus diam** (disandarkan atau pakai tripod) | Luar ruangan, **siang** | Latar dalam vs luar ruangan |
 | `ref_01.jpg` | Tempat dan posisi HP **sama persis** dengan `bg_01`, tapi boneka `fg_01` sekarang diletakkan di situ | Sesaat setelah `bg_01` | Acuan PSNR/SSIM/LPIPS |
@@ -35,7 +35,7 @@ Setiap lokasi pemotretan didampingi **satu frame NRP**, yaitu foto NRP dan tangg
 
 - Objek harus tajam dan tidak goyang. Sisakan ruang di sekeliling objek dan jangan sampai terpotong frame.
 - Latar di belakang objek sebaiknya polos dan warnanya berbeda dari objek, misalnya boneka putih di depan tembok gelap. Closed-form matting gagal kalau warna objek dan latar mirip.
-- Tepi halus harus benar-benar terlihat, misalnya bulu boneka yang mencuat atau helai rambut yang lepas.
+- Tepi halus harus benar-benar terlihat, misalnya bulu boneka yang mencuat atau serat kemoceng.
 
 ## Memindahkan foto ke laptop
 

@@ -1,6 +1,6 @@
 # Matting dan Compositing Foto Sendiri (Tugas CPMK 4 Visi Komputer)
 
-Objek dengan tepi halus (bulu boneka, daun, rambut) dipotong dari fotonya dengan closed-form matting, lalu ditempel ke latar di kampus ITS dengan tiga cara blending yang dibandingkan secara kuantitatif dan kualitatif.
+Objek dengan tepi halus (bulu boneka, serat kemoceng, daun) dipotong dari fotonya dengan closed-form matting, lalu ditempel ke latar di kampus ITS dengan tiga cara blending yang dibandingkan secara kuantitatif dan kualitatif.
 
 ## Penugasan NRP
 
@@ -67,12 +67,12 @@ Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar
 
 1. Buka foto objek di [photopea.com](https://www.photopea.com), lalu buat layer baru yang diisi hitam.
 2. Pakai **Select → Subject** pada layer foto, lalu isi seleksi itu dengan putih di layer hitam.
-3. Dengan kuas abu-abu `#808080`, sapukan pita di sepanjang tepi objek sampai semua helai bulu atau rambut tertutup.
+3. Dengan kuas abu-abu `#808080`, sapukan pita di sepanjang tepi objek sampai semua helai bulu atau serat tertutup.
 4. Sembunyikan layer foto, lalu **File → Export as → PNG** dengan ukuran sama, simpan ke `data/trimap/fg_01.png`.
 
 ### Membuat alpha acuan (minimal 2 crop)
 
-1. Pilih wilayah 200×200 yang banyak bulu atau rambut di `fg_01` dan `fg_03`, lalu catat koordinat pojok kiri atasnya dari panel Info.
+1. Pilih wilayah 200×200 yang banyak bulu atau serat di `fg_01` dan `fg_03`, lalu catat koordinat pojok kiri atasnya dari panel Info.
 2. Buat alpha dengan **Select → Refine Edge**, lalu koreksi helai demi helai dengan kuas pada zoom besar. Putih berarti objek dan hitam berarti latar.
 3. Potong tepat 200×200 dan simpan sebagai `data/gt_alpha/fg_01__x<X>_y<Y>.png`.
 
