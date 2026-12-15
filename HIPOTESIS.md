@@ -1,0 +1,12 @@
+# Hipotesis
+
+Ditulis sebelum eksperimen pada foto asli. Setiap hipotesis menyebut metode mana yang diperkirakan unggul, pada kondisi apa, alasannya, dan cara mengujinya.
+
+| Kode | Hipotesis | Alasan (teori) | Cara menguji |
+|---|---|---|---|
+| H1 | Pada objek bertepi halus (boneka berbulu, daun, rambut), `matte` paling mirip dengan acuan dan helai tipisnya tetap terlihat, sedangkan `feather` kehilangan helai tipis | Feathering memakai mask biner, jadi helai yang lebih tipis dari 1 piksel dibulatkan menjadi 0 lalu hanya diburamkan. Closed-form matting menghitung alpha pecahan di wilayah unknown | PSNR/SSIM/LPIPS sekitar objek pada `P1`, serta zoom tepi |
+| H2 | `laplace` memberi transisi paling halus saat pencahayaan objek dan latar berbeda jauh (`P1`, `P2`, `P5`), tetapi memunculkan halo warna latar lama di tepi rambut | Frekuensi rendah dicampur dengan mask yang sangat halus sehingga perbedaan cahaya tersebar lebar. Laplacian memakai warna asli I, yang di tepi rambut masih bercampur dengan latar lama (color bleeding) | Survei responden per pasangan dan zoom tepi |
+| H3 | Harmonisasi Lab mengurangi selisih mean L, a, b antara objek dan latar lebih dari 50%, tetapi pada kekuatan penuh warna asli objek ikut bergeser sehingga PSNR terhadap acuan turun. Kekuatan terbaik ada di antara 0,25 dan 0,75 | Transfer statistik menyamakan seluruh distribusi warna, padahal objek memang punya warna sendiri yang berbeda dari latar | `tabel_lab.csv` dan ablasi kekuatan harmonisasi |
+| H4 | Laplacian dengan 1–2 tingkat masih menyisakan sambungan seperti feathering, sedangkan 6–7 tingkat membuat warna latar merembes ke dalam objek. Tingkat terbaik 4–5 untuk citra 1200 piksel | Jumlah tingkat menentukan seberapa lebar transisi frekuensi rendah | Ablasi jumlah tingkat (`ablasi_level.csv`) |
+| H5 | Pita unknown yang terlalu sempit (3 px) memotong helai di luar pita, dan pita yang terlalu lebar (40 px) membuat matting kurang terbatasi sehingga SAD naik. Lebar terbaik 10–20 px | Closed-form hanya menghitung alpha di wilayah unknown, sedangkan makin lebar wilayah unknown makin sedikit batasan yang diketahui | Ablasi lebar pita (`ablasi_lebar_pita.csv`) |
+| H6 | Matting gagal di bagian objek yang warnanya mirip latar di belakangnya, dan semua metode membuat botol `P4` tampak melayang karena tidak ada bayangan | Closed-form mengasumsikan warna objek dan latar di setiap jendela kecil bisa dipisahkan (color line model). Compositing tidak membuat bayangan kontak | Zoom kasus gagal dan perbandingan dengan `ref_04` |
