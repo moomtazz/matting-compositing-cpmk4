@@ -1,12 +1,15 @@
 """Demo langsung: citra + mask baru dari dosen -> matte -> komposit ke latar.
 
 Contoh:
+    python demo.py --citra foto_dosen.jpg --kotak 0.2,0.3,0.8,0.9
     python demo.py --citra foto_dosen.jpg --mask mask_dosen.png
     python demo.py --citra foto_dosen.jpg --mask mask_dosen.png --level 2
     python demo.py --citra foto_dosen.jpg --mask mask_dosen.png --lebar 30 --harmon 0
 
 --mask boleh berupa mask biner (hitam-putih) atau trimap (ada abu-abu).
 Kalau biner, trimap dibuat otomatis dengan pita unknown selebar --lebar piksel.
+Tanpa --mask, mask dibuat dengan GrabCut dari kotak --kotak (x0,y0,x1,y1 relatif
+0..1) di sekitar objek, sehingga foto baru bisa langsung diproses saat demo.
 """
 import argparse
 from pathlib import Path
@@ -16,8 +19,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from src.metrik import kotak_objek, psnr_ssim, selisih_lab
+from src.registrasi import sejajarkan
 from src.pipeline import METODE, PARAM_BAWAAN, baca_citra, proses, simpan_citra, titik_zoom
-from src.trimap import adalah_trimap, rapikan, trimap_dari_mask
+from src.trimap import adalah_trimap, mask_grabcut, rapikan, trimap_dari_mask
 
 AKAR = Path(__file__).parent
 
@@ -32,7 +36,8 @@ def latar_bawaan():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--citra", required=True, help="foto berisi objek")
-    ap.add_argument("--mask", required=True, help="mask biner atau trimap untuk objek")
+    ap.add_argument("--mask", help="mask biner atau trimap untuk objek")
+    ap.add_argument("--kotak", default="0.1,0.1,0.9,0.95", help="tanpa --mask: kotak kasar objek x0,y0,x1,y1 (0..1)")
     ap.add_argument("--latar", help="foto latar tujuan (bawaan: data/raw/bg_ pertama)")
     ap.add_argument("--acuan", help="opsional: foto objek benar-benar di latar, untuk PSNR/SSIM")
     ap.add_argument("--lebar", type=int, default=10, help="lebar pita unknown trimap otomatis (piksel)")
@@ -47,11 +52,17 @@ def main():
     arg = ap.parse_args()
 
     citra = baca_citra(arg.citra, arg.maks)
-    mask = cv2.imread(arg.mask, cv2.IMREAD_GRAYSCALE)
-    if mask is None:
-        raise SystemExit(f"Mask tidak terbaca: {arg.mask}")
-    mask = cv2.resize(mask, (citra.shape[1], citra.shape[0]), interpolation=cv2.INTER_NEAREST)
-    if adalah_trimap(mask):
+    if arg.mask:
+        mask = cv2.imread(arg.mask, cv2.IMREAD_GRAYSCALE)
+        if mask is None:
+            raise SystemExit(f"Mask tidak terbaca: {arg.mask}")
+        mask = cv2.resize(mask, (citra.shape[1], citra.shape[0]), interpolation=cv2.INTER_NEAREST)
+    else:
+        kotak = [float(v) for v in arg.kotak.split(",")]
+        mask = mask_grabcut(citra, kotak)
+    if not arg.mask:
+        trimap, asal = trimap_dari_mask(mask, arg.lebar), f"GrabCut kotak {arg.kotak}, pita {arg.lebar} px"
+    elif adalah_trimap(mask):
         trimap, asal = rapikan(mask), "trimap dari dosen"
     else:
         trimap, asal = trimap_dari_mask(mask, arg.lebar), f"trimap otomatis, pita {arg.lebar} px"
@@ -65,7 +76,8 @@ def main():
     print("Waktu (detik):", {k: round(v, 3) for k, v in h["waktu"].items()})
     acuan = None
     if arg.acuan:
-        acuan = cv2.resize(baca_citra(arg.acuan), (latar.shape[1], latar.shape[0]), interpolation=cv2.INTER_AREA)
+        acuan, _, info = sejajarkan(baca_citra(arg.acuan, arg.maks), latar)
+        print(f"Acuan disejajarkan: {info['inlier']} titik cocok, geser maks {info['geser_px']:.0f} px")
     a = h["alpha_kanvas"]
     for m in METODE:
         img = h["komposit"][m + "+harmon"]

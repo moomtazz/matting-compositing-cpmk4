@@ -35,12 +35,15 @@ python run_all.py
 Demo langsung dengan citra dan mask baru:
 
 ```bash
+python demo.py --citra foto.jpg --kotak 0.2,0.3,0.8,0.9
 python demo.py --citra foto.jpg --mask mask.png
 python demo.py --citra foto.jpg --mask mask.png --level 2 --harmon 0.5
 python demo.py --citra foto.jpg --mask mask.png --latar data/raw/bg_02.jpg --lebar 30
 ```
 
-`--mask` boleh mask biner atau trimap. Mask biner diubah menjadi trimap dengan pita unknown selebar `--lebar` piksel. Hasilnya disimpan di `hasil_demo/`.
+`--mask` boleh mask biner atau trimap. Mask biner diubah menjadi trimap dengan pita unknown selebar `--lebar` piksel. Tanpa `--mask`, mask awal dibuat dengan GrabCut dari kotak kasar `--kotak x0,y0,x1,y1` (relatif 0..1) di sekitar objek, sehingga foto baru bisa langsung diproses. GrabCut cenderung mengisi lubang yang dikelilingi objek, misalnya celah pegangan gelas, jadi untuk hasil terbaik tetap pakai trimap buatan sendiri. Kalau `--acuan` diberikan, foto acuan disejajarkan dulu dengan `src/registrasi.py`. Hasilnya disimpan di `hasil_demo/`.
+
+Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar 18 detik dari terminal baru, dengan rincian kira-kira 7 detik impor pustaka, 1 detik GrabCut, 3 detik pemrosesan, dan sisanya membaca foto serta menyimpan gambar. Kalau dijalankan berulang dalam satu sesi Python atau Jupyter (`%run demo.py ...`), waktunya turun menjadi sekitar 9 detik.
 
 | Parameter | Arti | Bawaan |
 |---|---|---|

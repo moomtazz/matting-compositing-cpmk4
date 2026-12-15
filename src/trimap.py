@@ -52,3 +52,28 @@ def trimap_dari_mask(mask, lebar):
     t[mungkin_objek == 0] = 0
     t[pasti_objek == 1] = 255
     return t
+
+
+def mask_grabcut(citra, kotak, iterasi=4, sisi_kerja=480):
+    """Mask biner cepat dari kotak kasar di sekitar objek, untuk demo langsung.
+
+    `kotak` = (x0, y0, x1, y1) relatif 0..1. GrabCut memodelkan warna objek dan
+    latar dengan campuran Gaussian lalu memisahkannya dengan graph cut. Hasilnya
+    hanya titik awal trimap, sedangkan tepi halusnya tetap dihitung oleh
+    closed-form matting di wilayah unknown.
+    """
+    h, w = citra.shape[:2]
+    s = min(1.0, sisi_kerja / max(h, w))
+    kecil = cv2.resize(citra, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    bgr = cv2.cvtColor((kecil * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
+    kh, kw = bgr.shape[:2]
+    x0, y0, x1, y1 = kotak
+    rect = (int(x0 * kw), int(y0 * kh), max(1, int((x1 - x0) * kw)), max(1, int((y1 - y0) * kh)))
+    m = np.zeros((kh, kw), np.uint8)
+    cv2.grabCut(bgr, m, rect, np.zeros((1, 65)), np.zeros((1, 65)), iterasi, cv2.GC_INIT_WITH_RECT)
+    biner = np.where((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
+    # Simpan komponen terbesar saja supaya serpihan latar tidak ikut.
+    n, lab, st, _ = cv2.connectedComponentsWithStats(biner)
+    if n > 1:
+        biner = np.where(lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]), 255, 0).astype(np.uint8)
+    return cv2.resize(biner, (w, h), interpolation=cv2.INTER_NEAREST)
