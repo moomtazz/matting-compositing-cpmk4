@@ -63,7 +63,7 @@ Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar
 | `data/trimap/` | Trimap buatan sendiri, nama = nama foto objek, misalnya `fg_01.png` |
 | `data/gt_alpha/` | Alpha acuan 200×200 dari `alat/buat_alpha_acuan.py`, nama `fg_01__x<X>_y<Y>.png` dengan X, Y = pojok kiri atas crop di foto asli |
 | `data/pasangan.csv` | Daftar komposisi. Salin dari `data/pasangan_contoh.csv` |
-| `data/survei_suara.csv` | Suara responden dengan kolom `responden,id,pilihan` |
+| `data/survei_suara.csv` | Suara lima responden persona AI dengan kolom `responden,profil,id,pilihan,alasan` |
 
 ### Membuat trimap
 
@@ -99,6 +99,10 @@ Acuan ini semi-otomatis, bukan dilukis tangan helai demi helai. Untuk merapikann
 | `ablasi_level.csv`, `ablasi_lebar_pita.csv`, `ablasi_harmon.csv` | Hasil ablasi, grafiknya di `gambar/` |
 | `gambar/` | Grid berdampingan, potongan zoom tepi, alpha vs acuan |
 | `survei/` | Hasil tiga metode dengan urutan acak (A/B/C) dan `kunci.csv` |
+
+## Analisis dan presentasi
+
+Perbandingan hipotesis dengan hasil, rekap survei, dan tiga kasus gagal ada di `ANALISIS.md`. Slide presentasi ada di `hasil/slide/` dalam format .pptx dan .pdf.
 
 ## Izin foto
 

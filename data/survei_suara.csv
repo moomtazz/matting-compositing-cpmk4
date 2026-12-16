@@ -1,0 +1,21 @@
+responden,profil,id,pilihan,alasan
+persona_ai_1,"fotografer lepas, 24 tahun",P1,B,Tepi bulu kelincinya bersih tanpa halo biru dan cahayanya menyatu dengan latar.
+persona_ai_1,"fotografer lepas, 24 tahun",P2,A,Halo di sekitar pot paling tipis dan daunnya tidak tampak transparan dibanding dua lainnya.
+persona_ai_1,"fotografer lepas, 24 tahun",P3,C,Tepi kucing rapat tanpa glow putih dan tingkat kecerahannya paling cocok dengan lantai keramik.
+persona_ai_1,"fotografer lepas, 24 tahun",P4,B,Tepi tumbler bersih tanpa pinggiran gelap sehingga terlihat duduk alami di ambang jendela.
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P1,B,"Kelinci terlihat bersih dan menyatu, tidak ada garis biru di pinggirnya seperti di gambar lain."
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P2,A,Tanamannya terlihat paling pas di paving dan tidak ada cahaya aneh di sekitar pot.
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P3,C,Kucingnya kelihatan paling natural di lantai dan tidak ada bayangan putih berkabut di sekelilingnya.
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P4,B,Gelasnya terlihat rapi di jendela tanpa bercak gelap di pinggir atau di bawahnya.
+persona_ai_3,"desainer grafis, 28 tahun",P1,B,Objek paling menyatu karena tidak ada sisa warna biru di tepi bulu seperti pada A dan C.
+persona_ai_3,"desainer grafis, 28 tahun",P2,A,Tepi pot dan daun bersih tanpa halo oranye atau putih keabu-abuan seperti pada B dan C.
+persona_ai_3,"desainer grafis, 28 tahun",P3,C,Kucing tidak punya lingkaran cahaya putih di sekelilingnya seperti pada B dan tepinya lebih bersih daripada A.
+persona_ai_3,"desainer grafis, 28 tahun",P4,B,Tepi gelas bersih dan tidak ada noda gelap atau biru sisa latar lama di bagian bawah seperti pada A dan C.
+persona_ai_4,"guru SD, 52 tahun",P1,B,Boneka kelinci ini kelihatan paling wajar karena tidak ada garis biru di pinggirnya seperti dua gambar lainnya.
+persona_ai_4,"guru SD, 52 tahun",P2,A,Pot tanamannya kelihatan paling nyata dan tidak pucat atau seperti hantu dibanding yang lain.
+persona_ai_4,"guru SD, 52 tahun",P3,A,Kucingnya tampak paling biasa karena tidak ada cahaya putih mengelilinginya seperti di gambar lain.
+persona_ai_4,"guru SD, 52 tahun",P4,B,Gelasnya terlihat bersih dan pas di ambang jendela tanpa bercak gelap kebiruan di sekitarnya.
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P1,B,"Tepinya bersih tanpa halo biru dan bulu bonekanya terlihat menyatu dengan latar, sedangkan A dan C punya garis biru di sekeliling bulu."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P2,A,"Tanaman paling menyatu dengan semak di sekitarnya, sedangkan B punya lingkaran oranye di pot dan C berpendar putih seperti stiker."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P3,C,"Kucingnya tidak punya glow putih sehingga tidak terlihat melayang, sedangkan B berpendar tebal dan A masih ada halo tipis."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P4,B,"Tepi gelas bersih tanpa bayangan biru tua di sekitarnya, sedangkan A punya halo gelap dan C ada bercak biru tua yang kasar di pinggir bawah."
