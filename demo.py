@@ -95,7 +95,7 @@ def main():
     if not arg.mask:
         trimap, asal = trimap_dari_mask(mask, arg.lebar), f"GrabCut kotak {arg.kotak}, pita {arg.lebar} px"
     elif adalah_trimap(mask):
-        trimap, asal = rapikan(mask), "trimap dari dosen"
+        trimap, asal = rapikan(mask), "trimap yang diberikan"
     else:
         trimap, asal = trimap_dari_mask(mask, arg.lebar), f"trimap otomatis, pita {arg.lebar} px"
     latar = baca_citra(arg.latar or latar_bawaan(), arg.maks)
