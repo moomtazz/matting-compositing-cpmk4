@@ -31,6 +31,7 @@ from src.pipeline import METODE, PARAM_BAWAAN, baca_citra, proses, simpan_citra,
 from src.trimap import baca_trimap, trimap_dari_mask
 
 SEED = 5054241031 % (2 ** 32)
+SURVEI_HARMON = 0.25                   # kekuatan harmonisasi untuk gambar survei
 MAKS_SISI = 1200                      # resolusi kerja untuk komposisi
 LEVEL_ABLASI = [1, 2, 3, 4, 5, 6, 7]  # ablasi 1: jumlah tingkat Laplacian pyramid
 LEBAR_ABLASI = [3, 6, 10, 20, 40]     # ablasi 2: lebar pita unknown trimap (piksel)
@@ -55,6 +56,20 @@ def ada(nilai):
 
 
 # ------------------------------------------------------------------ gambar
+def gambar_form(id_, citra_abc):
+    """Satu gambar per soal survei berisi A, B, C berdampingan untuk Google Form."""
+    (SURVEI / "form").mkdir(parents=True, exist_ok=True)
+    fig, axs = plt.subplots(1, 3, figsize=(15.6, 10), gridspec_kw={"wspace": 0.04})
+    for ax, img, huruf in zip(axs, citra_abc, "ABC"):
+        ax.imshow(img)
+        ax.set_xlabel(huruf, fontsize=34, fontweight="bold", color="#233D80", labelpad=10)
+        ax.set_xticks([]); ax.set_yticks([])
+        for sisi in ax.spines.values():
+            sisi.set_visible(False)
+    fig.savefig(SURVEI / "form" / f"{id_}.jpg", dpi=105, bbox_inches="tight", pad_inches=0.15, facecolor="white")
+    plt.close(fig)
+
+
 def gambar_komposit(id_, hasil, acuan, zoom=False):
     kolom = METODE + (["acuan"] if acuan is not None else [])
     fig, axs = plt.subplots(2, len(kolom), figsize=(4.2 * len(kolom), 7.6))
@@ -152,12 +167,15 @@ def eksperimen_komposit(pasangan):
                 dL, da, db = selisih_lab(img, a)
                 baris_harmon.append({"id": id_, "kekuatan": k, "psnr_objek": p, "ssim_objek": s, "dL": dL, "dab": float(np.hypot(da, db))})
 
-        # Bahan survei: tiga metode dengan harmonisasi, urutan diacak dengan seed tetap.
+        # Bahan survei: tiga metode dengan harmonisasi lemah, urutan diacak dengan seed tetap.
+        # Kekuatan penuh membuat objek gelap memucat (kasus gagal 1), jadi survei memakai SURVEI_HARMON.
+        hs = proses(citra, trimap, latar, **pos, param={"harmon": SURVEI_HARMON})["komposit"]
         urutan = METODE[:]
         random.shuffle(urutan)
         for huruf, m in zip("ABC", urutan):
-            simpan_citra(SURVEI / f"{id_}_{huruf}.jpg", h["komposit"][m + "+harmon"])
+            simpan_citra(SURVEI / f"{id_}_{huruf}.jpg", hs[m + "+harmon"])
             kunci_survei.append({"id": id_, "pilihan": huruf, "metode": m})
+        gambar_form(id_, [hs[m + "+harmon"] for m in urutan])
 
     if baris_registrasi:
         pd.DataFrame(baris_registrasi).to_csv(HASIL / "tabel_registrasi.csv", index=False)

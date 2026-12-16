@@ -1,21 +1,21 @@
 responden,profil,id,pilihan,alasan
-persona_ai_1,"fotografer lepas, 24 tahun",P1,B,Tepi bulu kelincinya bersih tanpa halo biru dan cahayanya menyatu dengan latar.
-persona_ai_1,"fotografer lepas, 24 tahun",P2,A,Halo di sekitar pot paling tipis dan daunnya tidak tampak transparan dibanding dua lainnya.
-persona_ai_1,"fotografer lepas, 24 tahun",P3,C,Tepi kucing rapat tanpa glow putih dan tingkat kecerahannya paling cocok dengan lantai keramik.
-persona_ai_1,"fotografer lepas, 24 tahun",P4,B,Tepi tumbler bersih tanpa pinggiran gelap sehingga terlihat duduk alami di ambang jendela.
-persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P1,B,"Kelinci terlihat bersih dan menyatu, tidak ada garis biru di pinggirnya seperti di gambar lain."
-persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P2,A,Tanamannya terlihat paling pas di paving dan tidak ada cahaya aneh di sekitar pot.
-persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P3,C,Kucingnya kelihatan paling natural di lantai dan tidak ada bayangan putih berkabut di sekelilingnya.
-persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P4,B,Gelasnya terlihat rapi di jendela tanpa bercak gelap di pinggir atau di bawahnya.
-persona_ai_3,"desainer grafis, 28 tahun",P1,B,Objek paling menyatu karena tidak ada sisa warna biru di tepi bulu seperti pada A dan C.
-persona_ai_3,"desainer grafis, 28 tahun",P2,A,Tepi pot dan daun bersih tanpa halo oranye atau putih keabu-abuan seperti pada B dan C.
-persona_ai_3,"desainer grafis, 28 tahun",P3,C,Kucing tidak punya lingkaran cahaya putih di sekelilingnya seperti pada B dan tepinya lebih bersih daripada A.
-persona_ai_3,"desainer grafis, 28 tahun",P4,B,Tepi gelas bersih dan tidak ada noda gelap atau biru sisa latar lama di bagian bawah seperti pada A dan C.
-persona_ai_4,"guru SD, 52 tahun",P1,B,Boneka kelinci ini kelihatan paling wajar karena tidak ada garis biru di pinggirnya seperti dua gambar lainnya.
-persona_ai_4,"guru SD, 52 tahun",P2,A,Pot tanamannya kelihatan paling nyata dan tidak pucat atau seperti hantu dibanding yang lain.
-persona_ai_4,"guru SD, 52 tahun",P3,A,Kucingnya tampak paling biasa karena tidak ada cahaya putih mengelilinginya seperti di gambar lain.
-persona_ai_4,"guru SD, 52 tahun",P4,B,Gelasnya terlihat bersih dan pas di ambang jendela tanpa bercak gelap kebiruan di sekitarnya.
-persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P1,B,"Tepinya bersih tanpa halo biru dan bulu bonekanya terlihat menyatu dengan latar, sedangkan A dan C punya garis biru di sekeliling bulu."
-persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P2,A,"Tanaman paling menyatu dengan semak di sekitarnya, sedangkan B punya lingkaran oranye di pot dan C berpendar putih seperti stiker."
-persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P3,C,"Kucingnya tidak punya glow putih sehingga tidak terlihat melayang, sedangkan B berpendar tebal dan A masih ada halo tipis."
-persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P4,B,"Tepi gelas bersih tanpa bayangan biru tua di sekitarnya, sedangkan A punya halo gelap dan C ada bercak biru tua yang kasar di pinggir bawah."
+persona_ai_1,"fotografer lepas, 24 tahun",P1,B,"Tepi bulunya lembut tanpa halo biru seperti di A dan tanpa pinggiran terang seperti di C, dan warna krem serta kecerahannya menyatu dengan latar."
+persona_ai_1,"fotografer lepas, 24 tahun",P2,B,"Daun dan pot terlihat tajam dan tidak transparan seperti di C, serta tidak sekaku potongan di A, walaupun masih ada sedikit semburat kemerahan di dasar pot."
+persona_ai_1,"fotografer lepas, 24 tahun",P3,A,"Bulu kucing hitamnya tajam dengan tepi bersih, sedangkan di B dan C ada kabut abu-abu di sekeliling tubuh yang langsung terlihat seperti tempelan."
+persona_ai_1,"fotografer lepas, 24 tahun",P4,C,"Tumbler duduk rapi di ambang jendela tanpa bercak biru di bagian bawahnya seperti di A dan B, sehingga tepinya paling bersih dan paling meyakinkan."
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P1,B,"Bonekanya terlihat paling alami karena tidak ada bayangan atau garis tepi aneh di sekeliling bulunya, sedangkan A punya lingkaran kebiruan di pinggir."
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P2,A,"Tanamannya terlihat paling tajam dan menempel di trotoar dengan bayangan di bawah pot, sedangkan B dan C daunnya tampak agak buram atau berbayang."
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P3,A,"Kucingnya tajam dan terlihat duduk di lantai dengan kilau yang cocok, sedangkan B dan C tepinya buram dan ada kabut abu-abu di sekitar kaki."
+persona_ai_2,"mahasiswa teknik sipil, 20 tahun",P4,C,"Tumbler ini paling rapi di ambang jendela tanpa bercak biru di sekitar dasarnya, walaupun pola kotak-kotak buram di badannya masih terlihat di ketiganya."
+persona_ai_3,"desainer grafis, 28 tahun",P1,B,"Tepi B paling bersih tanpa halo biru seperti di A dan tanpa pinggiran kabur seperti di C, dan warna bulunya menyatu dengan cahaya latar."
+persona_ai_3,"desainer grafis, 28 tahun",P2,A,"Tepi tanaman A tajam dan rapi dengan warna dan kontras yang cocok dengan suasana malam, sedangkan B punya sisa daun yang janggal dan C terlihat berbayang dan transparan."
+persona_ai_3,"desainer grafis, 28 tahun",P3,A,"Kucing di A bertepi tajam dengan warna bulu yang cocok dengan lantai, sedangkan B dan C punya pinggiran kabur seperti glow di sekitar tubuh kucing."
+persona_ai_3,"desainer grafis, 28 tahun",P4,C,"Tumbler di C punya tepi paling bersih tanpa sisa biru di sekitar dasar, sedangkan A dan B masih menyisakan fringe biru dan tepi yang kabur di bagian bawah."
+persona_ai_4,"guru SD, 52 tahun",P1,B,"Boneka terlihat lembut dan bulunya menyatu dengan tanaman, sedangkan A punya garis biru di pinggirnya dan C agak berkabut."
+persona_ai_4,"guru SD, 52 tahun",P2,A,"Tanaman terlihat tajam dan sesuai dengan cahaya malam di trotoar, sedangkan B dan C daunnya tampak buram dan seperti ditempel."
+persona_ai_4,"guru SD, 52 tahun",P3,A,"Kucing terlihat jelas dan wajar duduk di lantai, sedangkan B dan C pinggirnya berkabut dan tampak tidak nyata."
+persona_ai_4,"guru SD, 52 tahun",P4,C,"Tumbler terlihat paling rapi berdiri di ambang jendela, sedangkan A dan B ada bayangan biru yang janggal di bawahnya."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P1,B,"Tepi boneka B paling halus tanpa halo biru seperti di A atau lingkaran terang di C, dan warna bulunya menyatu dengan cahaya latar."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P2,A,"Tanaman A punya tepi daun yang bersih dan kontras serta warnanya cocok dengan suasana malam, sedangkan B dan C terlihat kabur atau berbayang di sekitar daun."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P3,A,"Kucing A tepinya tegas dan tonenya sesuai lantai, sedangkan B dan C punya tepi buram serta bercak abu-abu yang terlihat seperti hasil tempelan."
+persona_ai_5,"mahasiswa DKV hobi VFX, 22 tahun",P4,C,"Tumbler C punya tepi dan bayangan di ambang jendela yang paling rapi, sedangkan A dan B memperlihatkan spill biru di bagian bawah."

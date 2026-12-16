@@ -1,5 +1,5 @@
-id,laplace,matte
-P1,0,5
-P2,5,0
-P3,4,1
-P4,5,0
+id,feather,matte,laplace
+P1,0,5,0
+P2,0,1,4
+P3,0,5,0
+P4,0,5,0
