@@ -16,9 +16,8 @@ Claude Code dengan model Claude Opus 5.5 dari Anthropic dipakai untuk membantu m
 |---|---|---|
 | Kode `src/`, `run_all.py`, `demo.py`, `buat_trimap.py`, `alat/buat_alpha_acuan.py` | Menulis kode matting, blending, harmonisasi, registrasi, metrik, pembuat trimap, dan alpha acuan | Memeriksa hasil komposit, trimap, dan zoom tepi, lalu meminta perbaikan saat hasilnya terlihat tidak alami |
 | Panduan foto | Menyusun daftar foto dan cara memotret | Memotret sendiri, memilih objek dan lokasi, serta mengganti foto diri dengan kucing |
-| Hipotesis | Menyusun draf `HIPOTESIS.md` | Membaca dan menyetujui sebelum eksperimen pada foto asli |
 | Survei | Membuat Google Form dan merekap jawaban | Menyebarkan form ke lima responden |
-| Logbook dan `ANALISIS.md` | Mencatat logbook dan menyusun draf analisis | Memberikan input, memeriksa isinya, dan menyampaikan analisisnya sendiri saat presentasi |
+| Logbook | Mencatat logbook dari setiap sesi kerja | Memberikan input dan memeriksa isinya |
 | Slide, naskah video, dan notebook demo Kaggle | Menyusun slide dengan template ITS, naskah video, dan notebook demo | Mereview slide, merekam video, dan menjalankan demo |
 
 ## Kasus saran atau kode AI yang salah
