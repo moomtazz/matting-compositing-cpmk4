@@ -2,20 +2,20 @@
 
 ## Alat yang dipakai
 
-Claude Code dengan model Claude Opus 5.5 dari Anthropic dipakai untuk membantu menulis kode, menyusun panduan, dan menyusun slide. Pemotretan, pemilihan objek dan lokasi, penyebaran survei, eksekusi demo, dan pemeriksaan hasil dilakukan sendiri.
+Claude Opus 5.5 dari Anthropic dipakai untuk membantu menulis kode, menyusun panduan, dan merapikan slide. Sedangkan pemotretan, pemilihan objek dan lokasi, penyebaran survei, eksekusi demo, dan pemeriksaan hasil dilakukan sendiri.
 
 ## Prompt utama
 
-1. "tolong buat, lalu foto apa yang diminta" setelah AI membaca soal Tugas CPMK 4
-2. "videonya bikinin naskah, lalu buatin slide make template"
+1. "jelaskan tugas apa yang diminta" setelah AI membaca soal Tugas CPMK 4
+2. "rapikan slide berdasarkan template"
 
 ## Bagian yang dikerjakan dengan bantuan AI
 
 | Bagian | Peran AI | Pemeriksaan yang dilakukan sendiri |
 |---|---|---|
-| Kode | Menulis kode pipeline dan eksperimen | Menjalankan dan memeriksa hasilnya |
-| Panduan dan logbook | Menyusun panduan foto dan logbook | Memotret dan memberikan input |
-| Slide | Menyusun slide dengan template ITS | Mereview isi slide |
+| Kode | Menulis kode pipeline dan eksperimen | Membuat alur, pipeline, dan eksperimen, menjalankan dan memeriksa hasilnya |
+| Panduan dan logbook | Merapikan logbook | Membuat draft logbook, memotret dan memberikan input |
+| Slide | Menyusun slide dengan template ITS | Membuat draft slide, mereview isi slide |
 
 ## Kasus saran atau kode AI yang salah
 
