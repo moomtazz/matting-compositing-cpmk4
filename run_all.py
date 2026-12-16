@@ -7,8 +7,7 @@ Masukan
   data/raw/              foto asli (EXIF utuh)
   data/trimap/           trimap buatan sendiri, nama = nama foto objek + .png
   data/gt_alpha/         alpha acuan 200x200 dari alat/buat_alpha_acuan.py, nama <foto>__x<X>_y<Y>.png
-  data/survei_suara.csv  (opsional) suara persona AI
-data/survei_manusia.csv (opsional) suara responden asli
+  data/survei.csv        (opsional) suara responden survei
 Keluaran di hasil/.
 """
 import random
@@ -239,8 +238,8 @@ def eksperimen_matte():
 
 
 # ------------------------------------------------------------------ survei
-def rekap_survei(nama="survei_suara.csv"):
-    """Hitung suara per metode. survei_suara.csv berisi persona AI, survei_manusia.csv responden asli."""
+def rekap_survei(nama="survei.csv"):
+    """Hitung suara responden per metode dengan mencocokkan pilihan A/B/C ke kunci.csv."""
     path = DATA / nama
     kunci = HASIL / "survei" / "kunci.csv"
     if not path.exists() or not kunci.exists():
@@ -289,9 +288,6 @@ def main():
     survei = rekap_survei()
     if survei is not None:
         survei.to_csv(HASIL / "tabel_survei.csv")
-    manusia = rekap_survei("survei_manusia.csv")
-    if manusia is not None:
-        manusia.to_csv(HASIL / "tabel_survei_manusia.csv")
 
     print("\nSelesai. Parameter bawaan:", PARAM_BAWAAN)
     if metrik:

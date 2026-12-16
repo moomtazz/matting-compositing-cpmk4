@@ -65,8 +65,7 @@ Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar
 | `data/trimap/` | Trimap buatan sendiri, nama = nama foto objek, misalnya `fg_01.png` |
 | `data/gt_alpha/` | Alpha acuan 200×200 dari `alat/buat_alpha_acuan.py`, nama `fg_01__x<X>_y<Y>.png` dengan X, Y = pojok kiri atas crop di foto asli |
 | `data/pasangan.csv` | Daftar komposisi. Salin dari `data/pasangan_contoh.csv` |
-| `data/survei_suara.csv` | Suara lima responden persona AI dengan kolom `responden,profil,id,pilihan,alasan` |
-| `data/survei_manusia.csv` | Suara responden asli dari Google Form, dengan nama diganti kode R1–R5 dan rekap di `hasil/tabel_survei_manusia.csv` |
+| `data/survei.csv` | Suara lima responden dari Google Form, dengan nama diganti kode R1–R5 dan rekap di `hasil/tabel_survei.csv` |
 
 ### Membuat trimap
 
