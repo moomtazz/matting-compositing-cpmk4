@@ -1,6 +1,7 @@
 """Demo langsung: citra + mask baru dari dosen -> matte -> komposit ke latar.
 
 Contoh:
+    python demo.py --citra foto_dosen.jpg
     python demo.py --citra foto_dosen.jpg --kotak 0.2,0.3,0.8,0.9
     python demo.py --citra foto_dosen.jpg --mask mask_dosen.png
     python demo.py --citra foto_dosen.jpg --mask mask_dosen.png --level 2
@@ -10,6 +11,8 @@ Contoh:
 Kalau biner, trimap dibuat otomatis dengan pita unknown selebar --lebar piksel.
 Tanpa --mask, mask dibuat dengan GrabCut dari kotak --kotak (x0,y0,x1,y1 relatif
 0..1) di sekitar objek, sehingga foto baru bisa langsung diproses saat demo.
+Kalau --kotak tidak diberikan, jendela foto terbuka dan kotak cukup ditarik dengan
+mouse. Begitu juga posisi tempel di latar, kalau --cx, --cy, dan --tinggi kosong.
 """
 import argparse
 from pathlib import Path
@@ -33,20 +36,42 @@ def latar_bawaan():
     return kandidat[0]
 
 
+HARMON_DEMO = 0.25  # kekuatan penuh memucatkan objek gelap (kasus gagal 1), sama dengan survei
+
+
+def pilih_kotak(rgb, judul, tinggi_layar=780):
+    """Buka jendela, tarik kotak dengan mouse, lalu tekan Enter. Hasil (x0, y0, x1, y1) relatif 0..1."""
+    h, w = rgb.shape[:2]
+    s = min(1.0, tinggi_layar / h, 1400 / w)
+    tampil = cv2.resize(cv2.cvtColor((rgb * 255).astype(np.uint8), cv2.COLOR_RGB2BGR), None, fx=s, fy=s,
+                        interpolation=cv2.INTER_AREA)
+    print(f"{judul}: tarik kotak dengan mouse, lalu tekan Enter (Esc untuk batal)")
+    try:
+        x, y, kw, kh = cv2.selectROI(judul, tampil, showCrosshair=False)
+        cv2.destroyWindow(judul)
+    except cv2.error as e:
+        raise SystemExit("Jendela pemilih kotak tidak bisa dibuka. Pasang opencv-python (bukan versi headless) "
+                         "atau berikan --kotak dan --cx/--cy/--tinggi secara manual.\n" + str(e))
+    if kw == 0 or kh == 0:
+        raise SystemExit("Kotak belum dipilih, demo dibatalkan.")
+    tw, th = tampil.shape[1], tampil.shape[0]
+    return x / tw, y / th, (x + kw) / tw, (y + kh) / th
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--citra", required=True, help="foto berisi objek")
     ap.add_argument("--mask", help="mask biner atau trimap untuk objek")
-    ap.add_argument("--kotak", default="0.1,0.1,0.9,0.95", help="tanpa --mask: kotak kasar objek x0,y0,x1,y1 (0..1)")
+    ap.add_argument("--kotak", default=None, help="tanpa --mask: kotak kasar objek x0,y0,x1,y1 (0..1), kosong = pilih dengan mouse")
     ap.add_argument("--latar", help="foto latar tujuan (bawaan: data/raw/bg_ pertama)")
     ap.add_argument("--acuan", help="opsional: foto objek benar-benar di latar, untuk PSNR/SSIM")
     ap.add_argument("--lebar", type=int, default=10, help="lebar pita unknown trimap otomatis (piksel)")
     ap.add_argument("--feather", type=float, default=PARAM_BAWAAN["feather"], help="radius feathering baseline")
     ap.add_argument("--level", type=int, default=PARAM_BAWAAN["level"], help="jumlah tingkat Laplacian pyramid")
-    ap.add_argument("--harmon", type=float, default=PARAM_BAWAAN["harmon"], help="kekuatan harmonisasi Lab 0..1")
-    ap.add_argument("--cx", type=float, default=0.5, help="posisi horizontal tengah objek (0..1)")
-    ap.add_argument("--cy", type=float, default=0.95, help="posisi bawah objek (0..1)")
-    ap.add_argument("--tinggi", type=float, default=0.6, help="tinggi objek relatif terhadap latar")
+    ap.add_argument("--harmon", type=float, default=HARMON_DEMO, help="kekuatan harmonisasi Lab 0..1")
+    ap.add_argument("--cx", type=float, default=None, help="posisi horizontal tengah objek (0..1)")
+    ap.add_argument("--cy", type=float, default=None, help="posisi bawah objek (0..1)")
+    ap.add_argument("--tinggi", type=float, default=None, help="tinggi objek relatif terhadap latar")
     ap.add_argument("--maks", type=int, default=1000, help="sisi terpanjang saat diproses")
     ap.add_argument("--tanpa-tampil", action="store_true", help="hanya simpan gambar, tidak membuka jendela")
     arg = ap.parse_args()
@@ -58,7 +83,14 @@ def main():
             raise SystemExit(f"Mask tidak terbaca: {arg.mask}")
         mask = cv2.resize(mask, (citra.shape[1], citra.shape[0]), interpolation=cv2.INTER_NEAREST)
     else:
-        kotak = [float(v) for v in arg.kotak.split(",")]
+        if arg.kotak is None and arg.tanpa_tampil:
+            arg.kotak = "0.1,0.1,0.9,0.95"
+        if arg.kotak:
+            kotak = [float(v) for v in arg.kotak.split(",")]
+        else:
+            kotak = pilih_kotak(citra, "Objek")
+            arg.kotak = ",".join(f"{v:.2f}" for v in kotak)
+            print(f"  --kotak {arg.kotak}")
         mask = mask_grabcut(citra, kotak)
     if not arg.mask:
         trimap, asal = trimap_dari_mask(mask, arg.lebar), f"GrabCut kotak {arg.kotak}, pita {arg.lebar} px"
@@ -67,6 +99,13 @@ def main():
     else:
         trimap, asal = trimap_dari_mask(mask, arg.lebar), f"trimap otomatis, pita {arg.lebar} px"
     latar = baca_citra(arg.latar or latar_bawaan(), arg.maks)
+    if arg.cx is None and arg.cy is None and arg.tinggi is None and not arg.tanpa_tampil:
+        x0, y0, x1, y1 = pilih_kotak(latar, "Posisi tempel di latar")
+        arg.cx, arg.cy, arg.tinggi = (x0 + x1) / 2, y1, y1 - y0
+        print(f"  --cx {arg.cx:.2f} --cy {arg.cy:.2f} --tinggi {arg.tinggi:.2f}")
+    arg.cx = 0.5 if arg.cx is None else arg.cx
+    arg.cy = 0.95 if arg.cy is None else arg.cy
+    arg.tinggi = 0.6 if arg.tinggi is None else arg.tinggi
 
     param = {"feather": arg.feather, "level": arg.level, "harmon": arg.harmon}
     h = proses(citra, trimap, latar, arg.cx, arg.cy, arg.tinggi, param)

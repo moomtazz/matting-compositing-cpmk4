@@ -37,6 +37,8 @@ PyTorch versi CPU cukup karena hanya dipakai untuk menghitung LPIPS, dan bobot A
 Demo langsung dengan citra dan mask baru:
 
 ```bash
+python demo.py --citra foto.jpg --mask mask.png
+python demo.py --citra foto.jpg
 python demo.py --citra foto.jpg --kotak 0.2,0.3,0.8,0.9
 python demo.py --citra foto.jpg --mask mask.png
 python demo.py --citra foto.jpg --mask mask.png --level 2 --harmon 0.5
@@ -51,9 +53,9 @@ Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar
 |---|---|---|
 | `--level` | Jumlah tingkat Laplacian pyramid | 5 |
 | `--feather` | Radius Gaussian untuk baseline feathering | 15 |
-| `--harmon` | Kekuatan harmonisasi Lab, 0 sampai 1 | 1.0 |
+| `--harmon` | Kekuatan harmonisasi Lab, 0 sampai 1. Demo memakai 0,25 karena kekuatan penuh memucatkan objek gelap | 0.25 |
 | `--lebar` | Lebar pita unknown trimap otomatis (piksel) | 10 |
-| `--cx`, `--cy`, `--tinggi` | Posisi tengah-bawah dan tinggi objek di latar (pecahan) | 0.5, 0.95, 0.6 |
+| `--cx`, `--cy`, `--tinggi` | Posisi tengah-bawah dan tinggi objek di latar (pecahan). Kalau ketiganya kosong, kotak tempel dipilih dengan mouse | dipilih dengan mouse |
 
 ## Data
 
