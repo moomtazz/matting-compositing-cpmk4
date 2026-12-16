@@ -61,7 +61,7 @@ Pada laptop penulis, satu kali `demo.py` untuk citra 1000 piksel memakan sekitar
 |---|---|
 | `data/raw/` | Foto asli dengan EXIF utuh (`fg_` objek, `bg_` latar, `ref_` acuan, `nrp_` frame NRP). Daftarnya di `PANDUAN_FOTO.md` |
 | `data/trimap/` | Trimap buatan sendiri, nama = nama foto objek, misalnya `fg_01.png` |
-| `data/gt_alpha/` | Alpha acuan anotasi manual 200×200, nama `fg_01__x<X>_y<Y>.png` dengan X, Y = pojok kiri atas crop di foto asli |
+| `data/gt_alpha/` | Alpha acuan 200×200 dari `alat/buat_alpha_acuan.py`, nama `fg_01__x<X>_y<Y>.png` dengan X, Y = pojok kiri atas crop di foto asli |
 | `data/pasangan.csv` | Daftar komposisi. Salin dari `data/pasangan_contoh.csv` |
 | `data/survei_suara.csv` | Suara responden dengan kolom `responden,id,pilihan` |
 
@@ -77,12 +77,11 @@ Kalau pratinjau menunjukkan bagian yang salah, buka `data/trimap/<foto>.png` di 
 
 ### Membuat alpha acuan (minimal 2 crop)
 
-Dua potongan foto 200×200 sudah disiapkan di `data/gt_alpha/kerja/`, yaitu bulu boneka yang mencuat di atas kain biru (`fg_01`, pojok kiri atas x 643, y 3594) dan tepi telinga kucing (`fg_03`, x 1481, y 2376). Lokasinya dipilih di wilayah yang paling banyak berisi pita unknown trimap.
+Dua potongan foto 200×200 ada di `data/gt_alpha/kerja/`, yaitu bulu boneka yang mencuat di atas kain biru (`fg_01`, pojok kiri atas x 643, y 3594) dan tepi telinga kucing (`fg_03`, x 1481, y 2376). Lokasinya dipilih di wilayah yang paling banyak berisi pita unknown trimap.
 
-1. Buka potongan foto di [photopea.com](https://www.photopea.com) lalu tambahkan layer baru di atasnya.
-2. Pilih latar dengan **Select → Color Range** atau **Magic Wand**, isi seleksi itu dengan hitam di layer baru, lalu isi sisanya dengan putih.
-3. Perbesar tampilan, lalu perbaiki helai demi helai dengan kuas. Putih berarti objek, hitam berarti latar, dan abu-abu untuk piksel yang setengah objek setengah latar.
-4. Sembunyikan layer foto, lalu ekspor PNG 200×200 dengan nama tanpa `_foto`, misalnya `data/gt_alpha/fg_01__x643_y3594.png`.
+Alpha acuannya dibuat dengan `python alat/buat_alpha_acuan.py` memakai keying terhadap warna latar yang diketahui, sehingga metodenya berbeda dari closed-form matting yang dinilai. Skrip itu membuat mask kasar dari kroma (bulu putih di atas kain biru) atau kecerahan (kucing hitam di depan tembok), lalu di pita tepi menghitung alpha sebagai proyeksi warna piksel pada garis antara warna latar dan warna objek yang diperkirakan dengan inpainting. Hasilnya diperiksa dengan mata di `hasil/gambar/acuan_<nama>.png`, yang menampilkan foto, alpha, dan objek di atas latar hijau.
+
+Acuan ini semi-otomatis, bukan dilukis tangan helai demi helai. Untuk merapikannya, buka `data/gt_alpha/<nama>.png` di [photopea.com](https://www.photopea.com) di atas potongan fotonya, perbaiki dengan kuas putih untuk objek, hitam untuk latar, dan abu-abu untuk piksel campuran, lalu ekspor lagi sebagai PNG 200×200 dengan nama yang sama.
 
 ### Mengisi `pasangan.csv`
 

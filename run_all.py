@@ -6,7 +6,7 @@ Masukan
   data/pasangan.csv      daftar komposisi: objek, trimap, latar, acuan, posisi
   data/raw/              foto asli (EXIF utuh)
   data/trimap/           trimap buatan sendiri, nama = nama foto objek + .png
-  data/gt_alpha/         alpha acuan anotasi manual 200x200, nama <foto>__x<X>_y<Y>.png
+  data/gt_alpha/         alpha acuan 200x200 dari alat/buat_alpha_acuan.py, nama <foto>__x<X>_y<Y>.png
   data/survei_suara.csv  (opsional) hasil suara responden
 Keluaran di hasil/.
 """
@@ -203,11 +203,11 @@ def eksperimen_matte():
         alpha = alpha_closed_form(c, t)
         dt = time.perf_counter() - tm
         sad, mse = sad_mse(alpha[dalam], gt, wilayah)
-        baris.append({"crop": f.stem, "trimap": "manual", "sad": sad, "mse": mse, "piksel_unknown": int(wilayah.sum()), "waktu_s": round(dt, 3)})
+        baris.append({"crop": f.stem, "trimap": "buat_trimap", "sad": sad, "mse": mse, "piksel_unknown": int(wilayah.sum()), "waktu_s": round(dt, 3)})
         cv2.imwrite(str(GAMBAR / f"alpha_{f.stem}.png"), (np.hstack([alpha[dalam], gt]) * 255).round().astype(np.uint8))
 
         # Ablasi 2: trimap otomatis dari mask biner dengan lebar pita berbeda.
-        # Wilayah penilaian tetap wilayah unknown trimap manual supaya adil.
+        # Wilayah penilaian tetap wilayah unknown trimap dari buat_trimap.py supaya adil.
         mask = (alpha > 0.5).astype(np.uint8) * 255
         for lebar in LEBAR_ABLASI:
             try:
