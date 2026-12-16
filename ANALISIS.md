@@ -15,6 +15,17 @@ Survei diisi oleh lima persona AI dengan profil berbeda (fotografer, mahasiswa t
 
 Matte dipilih 16 dari 20 suara, sedangkan feather tidak pernah dipilih. Alasan yang paling sering disebut adalah halo atau garis warna latar lama di sekeliling objek pada feather dan kabut di tepi pada laplace. Laplace hanya menang di P2, karena daun lidah mertua bertepi tegas dan latar lama (tembok putih) tidak banyak terbawa ke trotoar yang gelap. Karena respondennya persona AI dan bukan manusia, hasil ini dipakai sebagai gambaran awal dan bukan bukti persepsi manusia.
 
+Survei yang sama juga diisi responden asli lewat Google Form dengan gambar dan urutan A/B/C yang sama. Nama responden diganti kode R1–R4 di `data/survei_manusia.csv`, dan rekapnya ada di `hasil/tabel_survei_manusia.csv`. Satu jawaban yang masuk sebelum gambar diganti ke harmonisasi 0,25 tidak dihitung, karena responden itu menilai gambar lama dengan objek yang memucat.
+
+| Pasangan | feather | matte | laplace |
+|---|---|---|---|
+| P1 boneka → tanaman | 1 | 3 | 0 |
+| P2 lidah mertua → kampus malam | 1 | 1 | 2 |
+| P3 kucing → ruang rapat | 0 | 4 | 0 |
+| P4 tumbler → ambang jendela | 0 | 3 | 1 |
+
+Responden asli memilih `matte` 11 dari 16 kali, dengan pola yang sama seperti persona: `matte` menang di P1, P3, dan P4, sedangkan P2 terbagi dengan `laplace` sedikit unggul. Kesamaan ini menunjukkan penilaian persona tidak jauh dari persepsi manusia untuk gambar ini, walaupun jumlah responden asli masih kecil.
+
 ## Hipotesis dibandingkan dengan hasil
 
 | Kode | Status | Bukti | Mengapa |
