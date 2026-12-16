@@ -28,7 +28,7 @@ Feather tidak pernah dipilih, dan alasan yang paling sering disebut adalah halo 
 
 ## Kasus gagal
 
-### Kasus gagal 1: harmonisasi mengubah kucing hitam menjadi abu-abu (P3)
+### Kasus gagal 1, kucing hitam menjadi abu-abu setelah harmonisasi (P3)
 
 Gambar `hasil/gambar/zoom_P3.png`, baris bawah. Setelah harmonisasi penuh, kucing hitam berubah menjadi abu-abu kebiruan dengan bercak terang di dahi dan dada, padahal selisih L terhadap latar turun dari 62,9 menjadi 4,8.
 
@@ -36,7 +36,7 @@ Penyebabnya, transfer statistik Reinhard menganggap seluruh perbedaan warna obje
 
 Perbaikan yang diusulkan adalah memakai kekuatan 0,25–0,5 untuk objek yang sangat gelap atau sangat terang, atau hanya menggeser L dengan selisih kecerahan yang dihitung dari EXIF dan tidak menyamakan deviasi standar, sehingga warna permukaan objek tetap dipertahankan.
 
-### Kasus gagal 2: kabut putih di sekeliling kucing pada feather dan Laplacian (P3)
+### Kasus gagal 2, kabut putih di sekeliling kucing pada feather dan Laplacian (P3)
 
 Gambar `hasil/gambar/zoom_P3.png`, baris atas. Hasil `feather` dan `laplace` dikelilingi kabut putih selebar belasan piksel, sedangkan `matte` tidak.
 
@@ -44,7 +44,7 @@ Penyebabnya adalah color bleeding. Kucing difoto di depan tembok putih, sehingga
 
 Perbaikan yang diusulkan adalah memakai F hasil estimasi warna objek juga untuk `feather` dan `laplace`, atau mengikis mask beberapa piksel sebelum dihaluskan supaya kabut tidak melewati tepi objek.
 
-### Kasus gagal 3: sisa tembok biru di sekitar pegangan tumbler (P4)
+### Kasus gagal 3, sisa tembok biru di sekitar pegangan tumbler (P4)
 
 Gambar `hasil/gambar/zoom_P4.png`. Pada `matte` ada bercak biru tegas di bawah pegangan dan di tepi kanan tumbler, dan setelah harmonisasi bercak itu menjadi biru tua yang lebih mencolok, sedangkan foto acuan sama sekali tidak berwarna biru.
 
